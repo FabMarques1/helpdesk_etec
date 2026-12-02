@@ -57,12 +57,11 @@ O projeto está em desenvolvimento. Situação atual:
 | Modelagem e criação do banco de dados (tabelas, triggers, procedure, função, view) | Concluído |
 | Conexão com o banco via PDO | Concluído |
 | Tela de cadastro integrada ao banco (`php/cadastro.php`) | Concluído |
-| Tela de login (interface) | Concluído — autenticação no servidor ainda não implementada |
-| Painel principal (`index.html`) | Página inicial provisória, com links para login e cadastro |
+| Tela de login | Concluído |
 | Validação de e-mail institucional (`@aluno.cps.sp.gov.br` ou `@cps.sp.gov.br`) | Planejado |
-| Telas de equipamentos, empréstimos, usuários, categorias e importação CSV | Planejado |
-| Controle de permissões por perfil na aplicação | Planejado |
-| Rotina de *upsert* para importação de patrimônios | Planejado |
+| Telas de equipamentos, empréstimos, usuários, categorias e importação CSV | Concluído |
+| Controle de permissões por perfil na aplicação | Concluído |
+| Rotina de *upsert* para importação de patrimônios | Concluído |
 
 ## Tecnologias
 
@@ -70,9 +69,7 @@ O projeto está em desenvolvimento. Situação atual:
 | --- | --- |
 | HTML5 | Estruturação das páginas e formulários |
 | CSS3 | Estilização e personalização das interfaces |
-| Tailwind CSS | Organização dos componentes e responsividade |
 | JavaScript | Validações, animações e interações |
-| Canvas API | Ilustração animada do notebook |
 | PHP 8 (PDO) | Back-end e acesso ao banco de dados |
 | MySQL 8 | Banco de dados relacional |
 
