@@ -6,7 +6,7 @@
 
 **Sistema de gerenciamento de empréstimos de equipamentos de TI do laboratório de informática da escola.**
 
-Projeto desenvolvido com **PHP**, **MySQL**, **HTML**, **Tailwind CSS** e **JavaScript**.
+Projeto desenvolvido com **PHP**, **MySQL**, **HTML** e **JavaScript**.
 
 ## Sumário
 
