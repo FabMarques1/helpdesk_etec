@@ -21,13 +21,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-$disponiveis = $pdo->query("SELECT
-                                e.patrimonio,
-                                e.descricao
-                                FROM tbl_equipamentos e
-                                LEFT JOIN tbl_emprestimos l ON l.patrimonio = e.patrimonio
-                                WHERE l.id IS NULL
-                            ORDER BY e.patrimonio")->fetchAll();
+$disponiveis = $pdo->query("SELECT * FROM vw_equipamentos_disponiveis
+                                
+                            ORDER BY e.Patrimônio")->fetchAll();
 
  $emprestados = $pdo->query(
     "SELECT
@@ -36,6 +32,7 @@ $disponiveis = $pdo->query("SELECT
     l.descricao,
     e.data_retirada,
     e.data_prevista,
+    e.data_devolucao,
     fn_calcular_dias_atraso(e.data_prevista, e.data_devolucao) AS atraso
 FROM tbl_emprestimos e
 LEFT JOIN tbl_equipamentos l ON l.patrimonio = e.patrimonio
@@ -50,10 +47,10 @@ require "includes/cabecalho.php";
         <input type="text" name="matricula" maxlength="5" placeholder="Ex.: 3D5CE" required>
     </label>
     <label>Equipamento disponível
-        <select name="id_equipamento" required>
+        <select name="patrimonio" required>
             <option value="">Selecione</option>
             <?php foreach ($disponiveis as $d) { ?>
-                <option value="<?= $d["patrimonio"] ?>"><?= h($d["descricao"]) ?></option>
+                <option value="<?= $d["Patrimônio"] ?>"><?= h($d["Descrição"]) ?></option>
             <?php } ?>
         </select>
     </label>
@@ -69,6 +66,7 @@ require "includes/cabecalho.php";
         <th>Equipamento</th>
         <th>Retirada</th>
         <th>Prevista</th>
+        <th>Devolução</th>
         <th>Atraso (dias)</th>
         <th></th>
     </tr>
@@ -78,6 +76,7 @@ require "includes/cabecalho.php";
             <td><?= h($l["descricao"]) ?></td>
             <td><?= date("d/m/Y", strtotime($l["data_retirada"])) ?></td>
             <td><?= date("d/m/Y", strtotime($l["data_prevista"])) ?></td>
+            <td><?= date("d/m/Y", strtotime($l["data_devolucao"])) ?? "Sem retorno" ?></td>
             <td class="<?= $l["atraso"] > 0 ? "atraso" : "" ?>"><?= $l["atraso"] ?></td>
             <td>
                 <form method="POST">

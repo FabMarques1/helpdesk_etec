@@ -15,8 +15,8 @@ if ($perfil == 4) {
             FROM tbl_equipamentos e
             INNER JOIN tbl_categoria c ON c.id = e.id_categoria
             INNER JOIN tbl_estado_equipamento s ON s.id = e.id_estado
-            LEFT JOIN tbl_emprestimos l ON l.id_equipamento = e.id AND l.data_devolucao IS NULL
-            LEFT JOIN tbl_usuarios u ON u.id = l.id_usuario
+            LEFT JOIN tbl_emprestimos l ON l.patrimonio = e.patrimonio AND l.data_devolucao IS NULL
+            LEFT JOIN tbl_usuarios u ON u.matricula = l.matricula
             WHERE (? = '' OR e.id_categoria = ?)
             AND (? = '' OR e.id_estado = ?)
             ORDER BY e.patrimonio";
@@ -79,7 +79,7 @@ require "includes/cabecalho.php";
             <td><?= h($e["categoria"]) ?></td>
             <?php if ($perfil == 4) { ?>
                 <td><?= h($e["estado"]) ?></td>
-                <td><?= h($e["usuario"] ?? "-") ?></td>
+                <td><?= h($e["matricula"] ?? "-") ?></td>
                 <td><?= $e["data_prevista"] ? date("d/m/Y", strtotime($e["data_prevista"])) : "-" ?></td>
                 <td class="<?= $e["atraso"] > 0 ? "atraso" : "" ?>"><?= $e["atraso"] ?? "-" ?></td>
             <?php } ?>
