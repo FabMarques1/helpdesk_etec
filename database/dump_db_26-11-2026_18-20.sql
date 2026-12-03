@@ -349,7 +349,7 @@ DELIMITER ;
 /*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
-/*!50001 VIEW `vw_equipamentos_disponiveis` AS select `e`.`id` AS `id`,`e`.`patrimonio` AS `Patrimônio`,`e`.`descricao` AS `Descrição`,`c`.`nome` AS `Categoria` from (`tbl_equipamentos` `e` join `tbl_categoria` `c` on((`e`.`id_categoria` = `c`.`id`))) where (`e`.`id_estado` = 1) */
+/*!50001 VIEW `vw_equipamentos_disponiveis` AS select `e`.`patrimonio` AS `Patrimônio`,`e`.`descricao` AS `Descrição`,`c`.`nome` AS `Categoria` from (`tbl_equipamentos` `e` join `tbl_categoria` `c` on((`e`.`id_categoria` = `c`.`id`))) where (`e`.`id_estado` = 1) */
 /*!50002 WITH CASCADED CHECK OPTION */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
