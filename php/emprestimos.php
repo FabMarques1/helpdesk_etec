@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-$disponiveis = $pdo->query("SELECT * FROM vw_equipamentos_disponiveis
+$disponiveis = $pdo->query("SELECT * FROM vw_equipamentos_disponiveis e
                                 
                             ORDER BY e.Patrimônio")->fetchAll();
 
@@ -76,7 +76,7 @@ require "includes/cabecalho.php";
             <td><?= h($l["descricao"]) ?></td>
             <td><?= date("d/m/Y", strtotime($l["data_retirada"])) ?></td>
             <td><?= date("d/m/Y", strtotime($l["data_prevista"])) ?></td>
-            <td><?= date("d/m/Y", strtotime($l["data_devolucao"])) ?? "Sem retorno" ?></td>
+            <td><?= date("d/m/Y", strtotime($l["data_devolucao"])) ?></td>
             <td class="<?= $l["atraso"] > 0 ? "atraso" : "" ?>"><?= $l["atraso"] ?></td>
             <td>
                 <form method="POST">
