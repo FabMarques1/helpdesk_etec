@@ -96,13 +96,7 @@ Importe os scripts da pasta `database/` **nesta ordem**:
 # 1. Estrutura, dados iniciais, triggers e função de cálculo de atraso
 mysql -u root -p < database/dump_db_26-11-2026_18-20.sql
 
-# 2. Stored procedure de empréstimo
-mysql -u root -p helpdesk_etec_db < database/procedures.sql
-
-# 3. View de equipamentos disponíveis
-mysql -u root -p helpdesk_etec_db < database/views.sql
-
-# 4. Usuário de banco com permissões restritas (estagiário)
+# 2. Usuário de banco com permissões restritas (estagiário)
 mysql -u root -p < database/users.sql
 ```
 
@@ -133,7 +127,7 @@ php -S localhost:8000
 
 Acesse no navegador:
 
-- Página inicial: http://localhost:8000/index.html
+- Página inicial / Login: http://localhost:8000/index.php
 - Cadastro: http://localhost:8000/php/cadastro.php
 - Login: http://localhost:8000/php/login.php
 
@@ -228,15 +222,13 @@ Se encontrar uma vulnerabilidade, avise a equipe diretamente, sem abrir uma *iss
 
 ## Equipe
 
-<!-- Substitua pelos nomes e perfis dos integrantes -->
+- **Bruno de Castro Azevedo** - [@bruno-git2009](https://github.com/bruno-git2009)
+- **Bento Vilela da Mota** - [@Bent0mota](https://github.com/Bent0mota)
+- **Fabricio Henrique Marques Olimpio** - [@FabMarques1](https://github.com/FabMarques1)
+- **Gabriel Henrique May Silva** — [@gMay02](https://github.com/gMay02)
 
-- **Nome do integrante** — [@usuario](https://github.com/usuario)
-- **Nome do integrante** — [@usuario](https://github.com/usuario)
-
-Projeto desenvolvido na **Etec**, no curso de Informática.
+Projeto desenvolvido na **ETEC Prof. José Sant'Ana de Castro**, no curso de Desenvolvimento de Sistemas.
 
 ## Licença
-
-<!-- Defina a licença do projeto, por exemplo MIT, e adicione o arquivo LICENSE -->
 
 [MIT](LICENSE)
