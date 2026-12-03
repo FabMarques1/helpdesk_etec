@@ -13,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $sucesso = "Devolução registrada.";
         } else {
             $stmt = $pdo->prepare("CALL sp_registrar_emprestimo(?, ?, ?)");
-            $stmt->execute([strtoupper(trim($_POST['matricula'])), $_POST["patrimonio"], $_POST["data_prevista"]]);
+            $stmt->execute($_POST["patrimonio"], [strtoupper(trim($_POST['matricula'])), $_POST["data_prevista"]]);
             $sucesso = "Empréstimo registrado.";
         }
     } catch (PDOException $e) {
