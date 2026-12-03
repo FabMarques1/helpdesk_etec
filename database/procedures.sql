@@ -1,6 +1,6 @@
 DELIMITER //
 
-CREATE PROCEDURE sp_registrar_emprestimo(p_patrimonio SMALLINT, p_matricula SMALLINT, p_data_prevista DATE)
+CREATE PROCEDURE sp_registrar_emprestimo(p_patrimonio CHAR(5), p_matricula SMALLINT, p_data_prevista DATE)
 BEGIN
     DECLARE estado_usuario TINYINT;
     DECLARE estado_disponibilidade TINYINT;
