@@ -189,6 +189,9 @@ O script `database/users.sql` cria o usuário `estagiario`, sem privilégios por
 
 - `SELECT` na view `vw_equipamentos_disponiveis`
 - `SELECT`, `INSERT` e `UPDATE` na tabela `tbl_emprestimos`
+- `SELECT` na tabela `tbl_equipamentos`
+- `EXECUTE` na procedure `sp_registrar_emprestimo`
+- `EXECUTE` na função `fn_calcular_dias_atraso`
 
 > Altere a senha desse usuário em `users.sql` antes de usá-lo em um ambiente real.
 
